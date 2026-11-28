@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simo lwa3r — Deutsch B1 Pro Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --glass-bg: rgba(17, 24, 39, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --neon-purple: #8b5cf6;
+      --neon-pink: #ec4899;
+      --neon-cyan: #06b6d4;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.28) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.25) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.22) 0px, transparent 50%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px 14px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Fullscreen Welcome Gate so browser unlocks instant Audio playback on entry */
+    .welcome-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .welcome-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-box {
+      max-width: 460px;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 2px solid #8b5cf6;
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(139, 92, 246, 0.4);
+    }
+
+    .gate-box h2 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      background: linear-gradient(to right, #ffffff, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .gate-box p {
+      font-family: 'Cairo', sans-serif;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .start-entry-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+      color: #ffffff;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 16px;
+      font-family: 'Cairo', 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .start-entry-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(236, 72, 153, 0.65);
+    }
+
+    .main-shell {
+      width: 100%;
+      max-width: 860px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 28px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding: 36px 28px 28px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(236, 72, 153, 0.3), rgba(6, 182, 212, 0.25));
+      border-bottom: 1px solid var(--glass-border);
+      text-align: center;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 900;
+      background: linear-gradient(to right, #ffffff, #e0e7ff, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    /* Music Bar */
+    .music-bar {
+      margin: 18px auto 0;
+      max-width: 540px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .music-info {
+      text-align: left;
+    }
+
+    .song-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .song-sub {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      color: #f472b6;
+      font-weight: 700;
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-family: 'Cairo', 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      flex-shrink: 0;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+    }
+
+    /* Sticky HUD Bar */
+    .hud-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 14px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .hud-pill {
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #c4b5fd;
+      padding: 4px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .hud-pill.score-pill {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899);
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.7);
+    }
+
+    /* Questions Container */
+    .content-area {
+      padding: 28px 24px;
+    }
+
+    .q-card {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: all 0.25s ease;
+    }
+
+    .q-card:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      background: rgba(30, 41, 59, 0.8);
+    }
+
+    .q-card.card-ok {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(6, 78, 59, 0.25);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.12);
+    }
+
+    .q-card.card-err {
+      border-color: rgba(244, 63, 94, 0.65);
+      background: rgba(136, 19, 55, 0.25);
+      box-shadow: 0 0 25px rgba(244, 63, 94, 0.12);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .q-badge {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+    }
+
+    .q-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.6);
+      color: #e2e8f0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: #8b5cf6;
+      transform: translateX(5px);
+      color: #ffffff;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .choice-btn.ans-correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #10b981;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .choice-btn.ans-correct .choice-key {
+      background: #10b981;
+      color: #064e3b;
+    }
+
+    .choice-btn.ans-wrong {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #f43f5e;
+      color: #fecdd3;
+    }
+
+    .choice-btn.ans-wrong .choice-key {
+      background: #f43f5e;
+      color: #ffffff;
+    }
+
+    /* Feedback Box */
+    .fb-panel {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      display: none;
+      animation: slideDown 0.25s ease;
+    }
+
+    .fb-panel.visible {
+      display: block;
+    }
+
+    .fb-panel.fb-success {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .fb-panel.fb-fail {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
+    .darija-shoutout {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .darija-shoutout.win {
+      color: #34d399;
+    }
+
+    .darija-shoutout.lose {
+      color: #fb7185;
+    }
+
+    .grammar-note {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Final Result Card */
+    .end-card {
+      display: none;
+      margin-top: 28px;
+      padding: 36px 24px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 2px solid #8b5cf6;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(139, 92, 246, 0.3);
+    }
+
+    .end-card.visible {
+      display: block;
+      animation: zoomIn 0.35s ease;
+    }
+
+    .score-ring {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+      padding: 4px;
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.45);
+    }
+
+    .score-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .score-total {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .final-darija {
+      font-family: 'Cairo', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      direction: rtl;
+    }
+
+    .final-sub {
+      font-family: 'Cairo', sans-serif;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      direction: rtl;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+      color: #ffffff;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 16px;
+      font-family: 'Cairo', 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(236, 72, 153, 0.6);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Overlay: Guarantees instant music playback on entry -->
+  <div class="welcome-gate" id="welcome-gate">
+    <div class="gate-box">
+      <h2>Simo lwa3r — Deutsch B1</h2>
+      <p>واجد تختابر راسك فـ Nebensätze و Doppelkonnektoren مع الموسيقى مطلوقة؟</p>
+      <button class="start-entry-btn" onclick="enterAndPlay()">ابدا الكويز وطلق الديسك</button>
+    </div>
+  </div>
+
+  <!-- Local HTML5 Audio Player (reads song.mp3 directly from same folder, starts at 28s lyrics) -->
+  <audio id="bg-audio" src="song.mp3" preload="auto" loop></audio>
+
+  <div class="main-shell">
+    <div class="hero">
+      <div class="brand-tag" id="series-badge">Série 1 • Niveau A2–B1</div>
+      <h1>Simo lwa3r — Deutsch B1</h1>
+      <p>Nebensätze &amp; Doppelkonnektoren Masterclass</p>
+
+      <div class="music-bar">
+        <div class="music-info">
+          <div class="song-title">Zakaria Ghafouli — Bahra Bahra</div>
+          <div class="song-sub" id="music-status">كيبدا من الكلمات (0:28) • تأكد أن ملف song.mp3 كاين فالمجلد</div>
+        </div>
+        <button class="music-btn" id="music-toggle-btn" onclick="toggleMusic()">شغل الموسيقى</button>
+      </div>
+    </div>
+
+    <div class="hud-bar">
+      <div class="hud-group">
+        <span>الأسئلة:</span>
+        <span class="hud-pill" id="progress-text">0 / 15</span>
+      </div>
+      <div class="hud-group">
+        <span>النقطة:</span>
+        <span class="hud-pill score-pill" id="score-text">0 / 15</span>
+      </div>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="content-area">
+      <div id="quiz-container"></div>
+
+      <div class="end-card" id="end-card">
+        <div class="score-ring">
+          <div class="score-ring-inner">
+            <span class="score-big" id="final-score-num">0</span>
+            <span class="score-total">على 15</span>
+          </div>
+        </div>
+        <div class="final-darija" id="final-darija"></div>
+        <div class="final-sub" id="final-sub"></div>
+        <button class="next-btn" onclick="nextRound()">دوز لـ 15 سؤال آخرين</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const audioEl = document.getElementById("bg-audio");
+    const LYRICS_START_SEC = 28; // Starts directly at the lyrics (0:28)
+    let isPlaying = false;
+
+    // Seek to 28s as soon as audio metadata loads
+    audioEl.addEventListener("loadedmetadata", () => {
+      if (audioEl.duration > LYRICS_START_SEC) {
+        audioEl.currentTime = LYRICS_START_SEC;
+      }
+    });
+
+    // When looped back to 0, jump straight to lyrics at 28s
+    audioEl.addEventListener("timeupdate", () => {
+      if (audioEl.currentTime < LYRICS_START_SEC && !audioEl.paused) {
+        audioEl.currentTime = LYRICS_START_SEC;
+      }
+    });
+
+    audioEl.addEventListener("play", () => {
+      isPlaying = true;
+      updateMusicUI(true);
+    });
+
+    audioEl.addEventListener("pause", () => {
+      isPlaying = false;
+      updateMusicUI(false);
+    });
+
+    audioEl.addEventListener("error", () => {
+      document.getElementById("music-status").textContent = "حط ملف الأغنية بسمية song.mp3 حدا index.html باش يخدم الصوت";
+    });
+
+    function startAudioFromLyrics() {
+      if (audioEl.currentTime < LYRICS_START_SEC) {
+        audioEl.currentTime = LYRICS_START_SEC;
+      }
+      audioEl.play().catch(() => {
+        document.getElementById("music-status").textContent = "كليكي على شغل الموسيقى الفوق أو تأكد من وجود song.mp3";
+      });
+    }
+
+    function enterAndPlay() {
+      document.getElementById("welcome-gate").classList.add("hidden");
+      startAudioFromLyrics();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        audioEl.pause();
+      } else {
+        startAudioFromLyrics();
+      }
+    }
+
+    function updateMusicUI(playing) {
+      const btn = document.getElementById("music-toggle-btn");
+      const status = document.getElementById("music-status");
+      if (playing) {
+        btn.textContent = "إيقاف الموسيقى";
+        status.textContent = "الديسك مطلوق دابا من الكلمات (0:28)";
+      } else {
+        btn.textContent = "شغل الموسيقى";
+        status.textContent = "الموسيقى واقفة • كليكي باش تطلقها";
+      }
+    }
+
+    // Try immediate autoplay on load as well
+    window.addEventListener("DOMContentLoaded", () => {
+      audioEl.currentTime = LYRICS_START_SEC;
+      audioEl.play().then(() => {
+        document.getElementById("welcome-gate").classList.add("hidden");
+      }).catch(() => {
+        // Browser requires user gesture; welcome-gate handles it on first click
+      });
+    });
+
+    // Two complete sets of 15 questions (30 total)
+    const questionSets = [
+      [
+        {
+          q: "Welcher Doppelkonnektor ergänzt sinnvoll: „Er trinkt ___ Kaffee ___ Schwarzen Tee, sondern nur Kräutertee.“",
+          options: ["weder ... noch", "sowohl ... als auch", "entweder ... oder", "nicht nur ... sondern auch"],
+          answer: 0,
+          explanation: "„weder ... noch“ drückt eine doppelte Verneinung aus (keins von beiden)."
+        },
+        {
+          q: "Welche Satzstellung gilt im „desto“-Teil bei „Je öfter ich übe, ___“?",
+          options: ["desto ich werde sicherer.", "desto sicherer werde ich.", "desto sicherer ich werde.", "desto werde ich sicherer."],
+          answer: 1,
+          explanation: "Nach „desto“ folgt direkt der Komparativ (sicherer) und dann das konjugierte Verb (werde)."
+        },
+        {
+          q: "Welcher Satz verbindet zwei Hauptsätze mit „nicht nur ..., sondern auch ...“ mit korrekter Wortstellung?",
+          options: [
+            "Ich trainiere nicht nur im Studio, sondern auch ich boxe zweimal pro Woche.",
+            "Ich nicht nur trainiere im Studio, sondern boxe auch zweimal pro Woche.",
+            "Ich trainiere nicht nur im Studio, sondern ich boxe auch zweimal pro Woche.",
+            "Ich trainiere nicht nur im Studio, sondern boxe ich auch zweimal pro Woche."
+          ],
+          answer: 2,
+          explanation: "Nach „sondern“ steht bei einem vollständigen Hauptsatz das Subjekt auf Position 1 und das Verb auf Position 2."
+        },
+        {
+          q: "Welcher Satz mit einem trennbaren Verb im „als“-Nebensatz für ein einmaliges Ereignis in der Vergangenheit ist richtig?",
+          options: [
+            "Als ich gestern zu Hause kam an, begann es zu regnen.",
+            "Als gestern ich ankam zu Hause, begann es zu regnen.",
+            "Als ich gestern ankam zu Hause, es begann zu regnen.",
+            "Als ich gestern zu Hause ankam, begann es zu regnen."
+          ],
+          answer: 3,
+          explanation: "Im Nebensatz mit „als“ steht das trennbare Verb zusammengeschrieben ganz am Ende (ankam)."
+        },
+        {
+          q: "Welche Konjunktion ergänzt diesen Satz sinnvoll: „___ ich heute Abend zu müde bin, verschiebe ich das Training auf morgen.“",
+          options: ["Obwohl", "Falls", "Nachdem", "Damit"],
+          answer: 1,
+          explanation: "„Falls“ leitet eine Bedingung ein (für den Fall, dass ich zu müde bin)."
+        },
+        {
+          q: "Welcher Satz drückt einen Gegensatz mit „obwohl“ grammatikalisch richtig aus?",
+          options: [
+            "Obwohl ich heute habe wenig Zeit, wiederhole ich zwanzig Wörter.",
+            "Obwohl heute ich wenig Zeit habe, ich wiederhole zwanzig Wörter.",
+            "Obwohl ich heute wenig Zeit habe, wiederhole ich zwanzig Wörter.",
+            "Obwohl ich heute wenig Zeit habe, zwanzig Wörter wiederhole ich."
+          ],
+          answer: 2,
+          explanation: "Im „obwohl“-Nebensatz wandert das konjugierte Verb ans Ende; im folgenden Hauptsatz steht das Verb direkt nach dem Komma."
+        },
+        {
+          q: "Welcher Satz drückt ein Ziel oder einen Zweck mit „damit“ richtig aus?",
+          options: [
+            "Ich spreche langsam und deutlich, damit mein Gesprächspartner versteht mich gut.",
+            "Ich spreche langsam und deutlich, damit versteht mein Gesprächspartner mich gut.",
+            "Ich spreche langsam und deutlich, damit mich gut mein Gesprächspartner versteht.",
+            "Ich spreche langsam und deutlich, damit mein Gesprächspartner mich gut versteht."
+          ],
+          answer: 3,
+          explanation: "„damit“ leitet einen Finalsatz (Nebensatz) ein, in dem das konjugierte Verb am Ende steht."
+        },
+        {
+          q: "Welcher Satz zeigt die zeitliche Vorzeitigkeit mit „nachdem“ korrekt?",
+          options: [
+            "Nachdem ich die Übung beende, machte ich eine kurze Pause.",
+            "Nachdem ich die Übung beendet hatte, machte ich eine kurze Pause.",
+            "Nachdem hatte ich die Übung beendet, machte ich eine kurze Pause.",
+            "Nachdem ich die Übung beendet hatte, ich machte eine kurze Pause."
+          ],
+          answer: 1,
+          explanation: "Steht der Hauptsatz im Präteritum (machte), verwendet der „nachdem“-Nebensatz das Plusquamperfekt (beendet hatte)."
+        },
+        {
+          q: "Ergänze sinnvoll: „Ich frage Simo, ___ wir heute Abend ins Kino gehen.“",
+          options: ["dass", "weil", "ob", "als"],
+          answer: 2,
+          explanation: "Nach Verben wie „fragen“ oder „nicht wissen“ steht bei einer indirekten Ja/Nein-Frage die Konjunktion „ob“."
+        },
+        {
+          q: "Ergänze die Lücke sinnvoll: „Ich glaube, ___ wir den Film um 20:30 Uhr schauen.“",
+          options: ["ob", "falls", "indem", "dass"],
+          answer: 3,
+          explanation: "Nach Meinungsäußerungen wie „Ich glaube“ folgt ein Aussagesatz mit „dass“."
+        },
+        {
+          q: "Welcher Satz verbindet zwei Orte mit „sowohl ... als auch ...“ korrekt?",
+          options: [
+            "Wir können ins Kino sowohl in der Stadt fahren als auch ins Einkaufszentrum.",
+            "Wir können sowohl ins Kino in der Stadt als auch ins Einkaufszentrum fahren.",
+            "Wir können sowohl ins Kino in der Stadt fahren als auch ins Einkaufszentrum.",
+            "Sowohl wir können ins Kino in der Stadt als auch ins Einkaufszentrum fahren."
+          ],
+          answer: 1,
+          explanation: "„sowohl“ steht direkt vor dem ersten Element und „als auch“ vor dem zweiten Element; der Infinitiv „fahren“ bleibt am Satzende."
+        },
+        {
+          q: "Welche Konjunktion passt für eine wiederholte Bedingung in Gegenwart oder Zukunft: „___ ich Zeit habe, koche ich frisch.“",
+          options: ["Als", "Ob", "Wenn", "Nachdem"],
+          answer: 2,
+          explanation: "Für Bedingungen oder wiederholte Handlungen in der Gegenwart verwendet man „wenn“ (nicht „als“)."
+        },
+        {
+          q: "Ergänze sinnvoll: „___ ich den Text laut lese, merke ich mir die Wörter besser.“",
+          options: ["Obwohl", "Bevor", "Falls", "Indem"],
+          answer: 3,
+          explanation: "„Indem“ beschreibt die Art und Weise oder das Mittel, wie man etwas erreicht."
+        },
+        {
+          q: "Welcher Satz verbindet zwei Alternativen mit „entweder ... oder ...“ mit korrekter Wortstellung?",
+          options: [
+            "Wir können entweder ins Kino gehen oder bleiben wir zu Hause.",
+            "Wir können entweder ins Kino gehen oder wir bleiben zu Hause.",
+            "Entweder wir können ins Kino gehen oder zu Hause wir bleiben.",
+            "Wir entweder können ins Kino gehen oder wir bleiben zu Hause."
+          ],
+          answer: 1,
+          explanation: "Nach „oder“ folgt ein normaler Hauptsatz (Subjekt auf Position 1, Verb auf Position 2)."
+        },
+        {
+          q: "Welche Konjunktion passt für eine Handlung, die vor einer anderen geschieht: „Ich mache mir noch einen Tee, ___ ich mit dem Lernen beginne.“",
+          options: ["nachdem", "seitdem", "bevor", "während"],
+          answer: 2,
+          explanation: "Zuerst wird der Tee gemacht, und danach beginnt das Lernen – daher passt „bevor“."
+        }
+      ],
+      [
+        {
+          q: "Welche Konjunktion passt für einen Grund: „Ich bleibe heute zu Hause, ___ ich mich auf die Prüfung vorbereiten muss.“",
+          options: ["obwohl", "weil", "damit", "als"],
+          answer: 1,
+          explanation: "„weil“ leitet einen Kausalsatz (Grund) ein und schickt das konjugierte Verb ans Ende."
+        },
+        {
+          q: "Welcher Satz mit „während“ (gleichzeitige Handlungen) ist grammatikalisch richtig?",
+          options: [
+            "Während ich koche, höre ich gern deutsche Podcasts.",
+            "Während ich koche, ich höre gern deutsche Podcasts.",
+            "Während koche ich, höre ich gern deutsche Podcasts.",
+            "Während ich koche, gern deutsche Podcasts ich höre."
+          ],
+          answer: 0,
+          explanation: "Nach dem Nebensatz am Satzanfang folgt im Hauptsatz sofort das konjugierte Verb (höre)."
+        },
+        {
+          q: "Ergänze den Doppelkonnektor: „Sie spricht ___ Deutsch ___ Englisch fließend.“",
+          options: ["weder ... oder", "sowohl ... als auch", "entweder ... noch", "je ... desto"],
+          answer: 1,
+          explanation: "„sowohl ... als auch“ verbindet zwei positive Aussagen miteinander (beides trifft zu)."
+        },
+        {
+          q: "Welcher Satz mit „seitdem“ ist korrekt gebildet?",
+          options: [
+            "Seitdem ich jeden Tag übe, verstehe ich die Grammatik viel besser.",
+            "Seitdem ich übe jeden Tag, verstehe ich die Grammatik viel besser.",
+            "Seitdem jeden Tag ich übe, ich verstehe die Grammatik viel besser.",
+            "Seitdem ich jeden Tag übe, die Grammatik verstehe ich viel besser."
+          ],
+          answer: 0,
+          explanation: "Im „seitdem“-Nebensatz steht das Verb „übe“ am Ende, im Hauptsatz folgt „verstehe“ direkt nach dem Komma."
+        },
+        {
+          q: "Welche Satzstellung gilt bei „Je länger man wartet, ___“?",
+          options: [
+            "desto schwieriger wird die Entscheidung.",
+            "desto wird die Entscheidung schwieriger.",
+            "desto schwieriger die Entscheidung wird.",
+            "desto die Entscheidung schwieriger wird."
+          ],
+          answer: 0,
+          explanation: "Nach „desto“ kommt zuerst der Komparativ (schwieriger) und direkt danach das Verb (wird)."
+        },
+        {
+          q: "Ergänze sinnvoll: „Ich weiß noch nicht, ___ der Film um 20 Uhr oder um 21 Uhr beginnt.“",
+          options: ["dass", "weil", "ob", "wenn"],
+          answer: 2,
+          explanation: "Bei Unsicherheit oder einer indirekten Frage verwendet man „ob“."
+        },
+        {
+          q: "Welcher Satz mit „um ... zu“ (gleiches Subjekt) ist richtig?",
+          options: [
+            "Ich lerne jeden Abend, um die B1-Prüfung zu bestehen.",
+            "Ich lerne jeden Abend, um die B1-Prüfung bestehen zu.",
+            "Ich lerne jeden Abend, um zu bestehen die B1-Prüfung.",
+            "Ich lerne jeden Abend, damit die B1-Prüfung zu bestehen."
+          ],
+          answer: 0,
+          explanation: "Bei „um ... zu“ steht „zu“ direkt vor dem Infinitiv am Ende des Satzes."
+        },
+        {
+          q: "Welcher Doppelkonnektor passt: „Du kannst ___ den Bus nehmen ___ zu Fuß gehen.“",
+          options: ["weder ... noch", "entweder ... oder", "je ... desto", "nicht nur ... noch"],
+          answer: 1,
+          explanation: "„entweder ... oder“ bietet zwei mögliche Alternativen an."
+        },
+        {
+          q: "Welcher Satz mit „als“ (einmalig in der Vergangenheit) ist richtig?",
+          options: [
+            "Als ich 18 Jahre alt war, machte ich meinen Führerschein.",
+            "Wenn ich 18 Jahre alt war, machte ich meinen Führerschein.",
+            "Als ich 18 Jahre alt bin, machte ich meinen Führerschein.",
+            "Als war ich 18 Jahre alt, machte ich meinen Führerschein."
+          ],
+          answer: 0,
+          explanation: "Für ein einmaliges Ereignis oder einen Zustand in der Vergangenheit benutzt man „als“."
+        },
+        {
+          q: "Ergänze sinnvoll: „Er hat mir gesagt, ___ er morgen leider keine Zeit hat.“",
+          options: ["ob", "dass", "falls", "indem"],
+          answer: 1,
+          explanation: "Nach „sagen“ folgt ein normaler Aussagesatz mit „dass“."
+        },
+        {
+          q: "Welcher Satz mit „zwar ..., aber ...“ hat die richtige Wortstellung?",
+          options: [
+            "Das Buch ist zwar lang, aber es ist sehr spannend.",
+            "Das Buch ist zwar lang, aber ist es sehr spannend.",
+            "Zwar das Buch ist lang, aber es ist sehr spannend.",
+            "Das Buch zwar ist lang, aber es ist sehr spannend."
+          ],
+          answer: 0,
+          explanation: "Nach „aber“ steht das Subjekt (es) auf Position 1 und das Verb (ist) auf Position 2."
+        },
+        {
+          q: "Welche Konjunktion ergänzt sinnvoll: „Wir gehen spazieren, ___ das Wetter morgen schön ist.“",
+          options: ["als", "wenn", "ob", "nachdem"],
+          answer: 1,
+          explanation: "Für eine Bedingung in der Zukunft verwendet man „wenn“."
+        },
+        {
+          q: "Welcher Satz drückt einen Gegensatz mit „trotzdem“ richtig aus?",
+          options: [
+            "Es regnet stark, trotzdem gehen wir ins Kino.",
+            "Es regnet stark, trotzdem wir gehen ins Kino.",
+            "Trotzdem es regnet stark, gehen wir ins Kino.",
+            "Es regnet stark, gehen trotzdem wir ins Kino."
+          ],
+          answer: 0,
+          explanation: "„trotzdem“ ist ein Konjunktionaladverb auf Position 1; das Verb (gehen) folgt direkt auf Position 2."
+        },
+        {
+          q: "Welcher Satz mit „ohne ... zu“ ist korrekt?",
+          options: [
+            "Er verließ das Haus, ohne sich zu verabschieden.",
+            "Er verließ das Haus, ohne zu sich verabschieden.",
+            "Er verließ das Haus, ohne sich verabschieden zu.",
+            "Er verließ das Haus, ohne dass sich zu verabschieden."
+          ],
+          answer: 0,
+          explanation: "Bei reflexiven Verben steht das Reflexivpronomen (sich) vor „zu + Infinitiv“."
+        },
+        {
+          q: "Welche Konjunktion passt: „Man verbessert seine Aussprache, ___ man viel mit Muttersprachlern spricht.“",
+          options: ["obwohl", "indem", "bevor", "weder"],
+          answer: 1,
+          explanation: "„indem“ erklärt das Mittel/die Methode, wie man die Aussprache verbessert."
+        }
+      ]
+    ];
+
+    let currentQuestions = [];
+    let answeredCount = 0;
+    let score = 0;
+    let wrongStreak = 0;
+    let roundCounter = 0;
+
+    function shuffleOptions(questionObj) {
+      const correctText = questionObj.options[questionObj.answer];
+      const shuffled = [...questionObj.options];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return {
+        q: questionObj.q,
+        options: shuffled,
+        answer: shuffled.indexOf(correctText),
+        explanation: questionObj.explanation
+      };
+    }
+
+    function loadRound(roundIdx) {
+      const rawSet = questionSets[roundIdx % questionSets.length];
+      currentQuestions = rawSet.map(q => shuffleOptions(q));
+
+      answeredCount = 0;
+      score = 0;
+      wrongStreak = 0;
+
+      document.getElementById("series-badge").textContent = `Série ${roundIdx + 1} • Niveau A2–B1`;
+      document.getElementById("end-card").classList.remove("visible");
+      updateHUD();
+
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      const keys = ["A", "B", "C", "D"];
+
+      currentQuestions.forEach((item, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${qIndex}`;
+
+        const top = document.createElement("div");
+        top.className = "q-top";
+
+        const badge = document.createElement("div");
+        badge.className = "q-badge";
+        badge.textContent = qIndex + 1;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = item.q;
+
+        top.appendChild(badge);
+        top.appendChild(title);
+        card.appendChild(top);
+
+        const list = document.createElement("div");
+        list.className = "options-list";
+
+        item.options.forEach((opt, oIndex) => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.onclick = () => handleChoice(qIndex, oIndex, btn);
+
+          const keySpan = document.createElement("span");
+          keySpan.className = "choice-key";
+          keySpan.textContent = keys[oIndex];
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = opt;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          list.appendChild(btn);
+        });
+
+        card.appendChild(list);
+
+        const fb = document.createElement("div");
+        fb.className = "fb-panel";
+        fb.id = `fb-${qIndex}`;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleChoice(qIndex, selectedIdx, clickedBtn) {
+      const card = document.getElementById(`q-card-${qIndex}`);
+      const buttons = card.querySelectorAll(".choice-btn");
+      const fb = document.getElementById(`fb-${qIndex}`);
+      const item = currentQuestions[qIndex];
+
+      if (!isPlaying) {
+        startAudioFromLyrics();
+      }
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add("ans-correct");
+        }
+      });
+
+      answeredCount++;
+
+      if (selectedIdx === item.answer) {
+        score++;
+        wrongStreak = 0;
+        card.classList.add("card-ok");
+        fb.className = "fb-panel visible fb-success";
+        fb.innerHTML = `
+          <div class="darija-shoutout win">هاديك أ السيبيري!</div>
+          <div class="grammar-note"><strong>Richtig:</strong> ${item.explanation}</div>
+        `;
+      } else {
+        wrongStreak++;
+        clickedBtn.classList.add("ans-wrong");
+        card.classList.add("card-err");
+        fb.className = "fb-panel visible fb-fail";
+
+        const roastMsg = wrongStreak >= 2
+          ? "واش نتا قاري حدا شي بير؟ واش نتا مكلخ؟"
+          : "واش نتا قاري حدا شي بير؟";
+
+        fb.innerHTML = `
+          <div class="darija-shoutout lose">${roastMsg}</div>
+          <div class="grammar-note"><strong>Falsch:</strong> ${item.explanation}</div>
+        `;
+      }
+
+      updateHUD();
+
+      if (answeredCount === currentQuestions.length) {
+        revealFinalResult();
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById("progress-text").textContent = `${answeredCount} / ${currentQuestions.length}`;
+      document.getElementById("score-text").textContent = `${score} / ${currentQuestions.length}`;
+      const pct = (answeredCount / currentQuestions.length) * 100;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function revealFinalResult() {
+      const endCard = document.getElementById("end-card");
+      const scoreNum = document.getElementById("final-score-num");
+      const verdict = document.getElementById("final-darija");
+      const sub = document.getElementById("final-sub");
+
+      scoreNum.textContent = score;
+
+      if (score < 10) {
+        verdict.textContent = "سير قرا على راسك!";
+        verdict.style.color = "#fb7185";
+        sub.textContent = `جبتي ${score} على 15. باقي خاصك تراجع القواعد مزيان قبل ما تدوز للامتحان.`;
+      } else if (score >= 10 && score <= 13) {
+        verdict.textContent = "نادي نادي!";
+        verdict.style.color = "#fbbf24";
+        sub.textContent = `جبتي ${score} على 15. مستوى زوين بزاف، بقات ليك غير لمسة خفيفة وتقفل النقطة!`;
+      } else if (score === 14) {
+        verdict.textContent = "قربتي تقفلها، تبارك الله عليك!";
+        verdict.style.color = "#38bdf8";
+        sub.textContent = `جبتي 14 على 15. بقى ليك سؤال واحد وتولي أستاذ!`;
+      } else {
+        verdict.textContent = "نتا هو الأستاذ!";
+        verdict.style.color = "#34d399";
+        sub.textContent = "15 على 15! تبارك الله عليك، ضابط القواعد ديال B1 بالكمال والتمام.";
+      }
+
+      endCard.classList.add("visible");
+      setTimeout(() => {
+        endCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 200);
+    }
+
+    function nextRound() {
+      roundCounter++;
+      loadRound(roundCounter);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    loadRound(0);
+  </script>
+</body>
+</html>
